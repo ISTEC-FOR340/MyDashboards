@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.0/p5.min.js"></script>
+    <style>
+        * { box-sizing: border-box; }
+
+        html, body {
+            margin: 0;
+            min-height: 100%;
+            background: #1a1a1a;
+            color: #efefef;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        .sketch-toolbar {
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 0.65rem 1rem;
+            background: #141414;
+            border-bottom: 1px solid #333;
+        }
+
+        .back-home {
+            display: inline-flex;
+            align-items: center;
+            padding: 0.45rem 0.9rem;
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: #00e676;
+            text-decoration: none;
+            border-radius: 8px;
+            border: 1px solid rgba(0, 230, 118, 0.3);
+            background: rgba(0, 230, 118, 0.08);
+            transition: background 0.2s;
+        }
+
+        .back-home:hover {
+            background: rgba(0, 230, 118, 0.18);
+        }
+
+        .sketch-toolbar h2 {
+            margin: 0;
+            font-size: clamp(1rem, 2.5vw, 1.35rem);
+            font-weight: 600;
+        }
+
+        .page-wrap {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            width: 100%;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 1rem;
+            gap: 1rem;
+            min-height: 0;
+        }
+
+        @media (max-width: 899px) {
+            .canvas-area {
+                flex: 1;
+                min-height: 45vh;
+            }
+        }
+
+        @media (min-width: 900px) {
+            .page-wrap {
+                flex-direction: row;
+                align-items: stretch;
+                padding: 1.25rem;
+            }
+        }
+
+        .controls {
+            background: #252525;
+            padding: 1.25rem;
+            border-radius: 10px;
+            width: 100%;
+            flex-shrink: 0;
+            box-shadow: 4px 0 15px rgba(0,0,0,0.3);
+        }
+
+        @media (min-width: 900px) {
+            .controls {
+                width: min(300px, 28vw);
+            }
+        }
+
+        .canvas-area {
+            flex: 1;
+            min-height: 280px;
+            min-width: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #222;
+            border-radius: 10px;
+            border: 4px solid #333;
+            overflow: hidden;
+        }
+
+        #canvas-holder {
+            width: 100%;
+            height: 100%;
+            min-height: 280px;
+        }
+
+        #canvas-holder canvas {
+            display: block;
+            width: 100% !important;
+            height: 100% !important;
+        }
+
+        .ui-group { margin-bottom: 15px; }
+        label { display: block; font-size: 0.8em; margin-bottom: 5px; color: #aaa; }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 10px;
+            border-radius: 5px;
+            border: 1px solid #444;
+            background: #333;
+            color: white;
+            margin-bottom: 10px;
+        }
+
+        button {
+            width: 100%;
+            padding: 10px;
+            cursor: pointer;
+            background: #00e676;
+            border: none;
+            border-radius: 5px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        button:hover { background: #00c853; }
+        button.secondary { background: #2196f3; margin-top: 10px; }
+
+        .filter-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 5px;
+        }
+
+        .status {
+            font-style: italic;
+            font-size: 0.9em;
+            margin-top: 10px;
+            color: #00e676;
+        }
+    </style>
+</head>
+<body>
+
+    <header class="sketch-toolbar">
+        <a class="back-home" href="../index.html">← Home</a>
+        <h2>AI Image Lab &amp; Editor</h2>
+    </header>
+
+    <div class="page-wrap">
+        <div class="controls">
+            <div class="ui-group">
+                <label>PROMPT DE IA</label>
+                <input type="text" id="p-input" placeholder="Ej: Cyberpunk city, neon lights...">
+                <button id="p-btn">Generar Imagen</button>
+            </div>
+
+            <hr style="border: 0.5px solid #444; margin: 20px 0;">
+
+            <div class="ui-group">
+                <label>FILTROS RÁPIDOS</label>
+                <div class="filter-grid">
+                    <button onclick="applyFilter('GRAY')">B&amp;N</button>
+                    <button onclick="applyFilter('INVERT')">Invertir</button>
+                    <button onclick="applyFilter('POSTERIZE', 3)">Retro</button>
+                    <button onclick="applyFilter('THRESHOLD')">Umbral</button>
+                </div>
+            </div>
+
+            <div class="ui-group">
+                <label>TINTE (Colorize)</label>
+                <input type="color" id="color-picker" value="#ffffff" style="width:100%; height:40px; border:none; background:none;">
+            </div>
+
+            <button class="secondary" onclick="resetImage()">Resetear Imagen</button>
+            <button class="secondary" style="background:#f44336" onclick="saveImage()">Descargar JPG</button>
+
+            <div id="status-text" class="status"></div>
+        </div>
+
+        <div class="canvas-area">
+            <div id="canvas-holder"></div>
+        </div>
+    </div>
+
+    <script>
+        let baseImg;
+        let editedImg;
+        let loading = false;
+        let tintColor = '#ffffff';
+
+        function setup() {
+            let cnv = createCanvas(1, 1);
+            cnv.parent('canvas-holder');
+            resizeSketch();
+            document.getElementById('p-btn').onclick = pedirImagen;
+            document.getElementById('color-picker').oninput = (e) => tintColor = e.target.value;
+        }
+
+        function windowResized() {
+            resizeSketch();
+        }
+
+        function resizeSketch() {
+            let el = document.getElementById('canvas-holder');
+            if (!el) return;
+            let w = el.clientWidth;
+            let h = el.clientHeight;
+            if (w < 1 || h < 1) return;
+            resizeCanvas(w, h);
+        }
+
+        function draw() {
+            background(30);
+
+            if (editedImg) {
+                if (tintColor !== '#ffffff') {
+                    tint(tintColor);
+                } else {
+                    noTint();
+                }
+                image(editedImg, 0, 0, width, height);
+            } else {
+                fill(60);
+                textAlign(CENTER, CENTER);
+                textSize(constrain(width * 0.04, 14, 22));
+                text("Introduce un prompt para empezar", width / 2, height / 2);
+            }
+
+            if (loading) {
+                fill(0, 150);
+                rect(0, 0, width, height);
+                fill(255);
+                textAlign(CENTER, CENTER);
+                textSize(constrain(width * 0.035, 14, 20));
+                text("Procesando con IA...", width / 2, height / 2);
+            }
+        }
+
+        function pedirImagen() {
+            let prompt = document.getElementById('p-input').value;
+            if (!prompt) return;
+
+            resizeSketch();
+            loading = true;
+            document.getElementById('status-text').innerText = "Conectando con el servidor...";
+
+            let seed = Math.floor(Math.random() * 99999);
+            let imgW = Math.max(320, Math.min(1200, floor(width)));
+            let imgH = Math.max(240, Math.min(900, floor(height)));
+            let url = `https://image.pollinations.ai/prompt/${encodeURIComponent(prompt)}?width=${imgW}&height=${imgH}&nologo=true&seed=${seed}`;
+
+            baseImg = loadImage(url, () => {
+                loading = false;
+                editedImg = baseImg.get();
+                document.getElementById('status-text').innerText = "Imagen lista para editar.";
+            }, () => {
+                loading = false;
+                alert("Error 429: Demasiadas peticiones. Intenta en 10 segundos.");
+            });
+        }
+
+        function applyFilter(type, val) {
+            if (!editedImg) return;
+            if (val) {
+                editedImg.filter(window[type], val);
+            } else {
+                editedImg.filter(window[type]);
+            }
+        }
+
+        function resetImage() {
+            if (baseImg) {
+                editedImg = baseImg.get();
+                tintColor = '#ffffff';
+                document.getElementById('color-picker').value = '#ffffff';
+            }
+        }
+
+        function saveImage() {
+            if (editedImg) {
+                saveCanvas('mi_creacion_ai', 'jpg');
+            }
+        }
+    </script>
+</body>
+</html>

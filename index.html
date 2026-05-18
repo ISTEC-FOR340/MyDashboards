@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>API Dashboards · p5.js Gallery</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="glow glow-a" aria-hidden="true"></div>
+  <div class="glow glow-b" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="logo">
+      <span class="logo-mark" aria-hidden="true"></span>
+      <span class="logo-text">ISTEC Dashboard</span>
+    </div>
+    <nav class="site-nav">
+      <a href="#projects">Projects</a>
+      <a href="#about">About</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <p class="eyebrow">p5.js · REST APIs · Live Data</p>
+      <h1>Interactive dashboards<br>powered by <span class="gradient-text">public APIs</span></h1>
+      <p class="hero-lead">
+        Two creative coding sketches that fetch real-world data and render it
+        in the browser — weather, exchange rates, and AI-generated imagery.
+      </p>
+      <div class="hero-stats">
+        <div class="stat">
+          <span class="stat-value">2</span>
+          <span class="stat-label">Sketches</span>
+        </div>
+        <div class="stat">
+          <span class="stat-value">3+</span>
+          <span class="stat-label">APIs</span>
+        </div>
+        <div class="stat">
+          <span class="stat-value">p5</span>
+          <span class="stat-label">Canvas</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects" class="projects">
+      <h2 class="section-title">Projects</h2>
+      <div class="project-grid">
+
+        <article class="project-card">
+          <div class="card-visual card-visual--weather" aria-hidden="true">
+            <div class="mini-cards">
+              <span></span><span></span><span></span><span></span><span></span>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="card-tags">
+              <span class="tag">Open-Meteo</span>
+              <span class="tag">Exchange Rate API</span>
+            </div>
+            <h3>European Weather &amp; Finance Board</h3>
+            <p>
+              A live dashboard for five European capitals: current temperature,
+              wind, and conditions plus EUR exchange rates — all drawn on a
+              single p5.js canvas with no API keys required.
+            </p>
+            <ul class="card-apis">
+              <li><code>api.open-meteo.com</code></li>
+              <li><code>open.er-api.com</code></li>
+            </ul>
+            <a class="card-cta" href="Quilled_cord_2026_05_18_10_26_28/index.html">
+              Open sketch
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <div class="card-visual card-visual--ai" aria-hidden="true">
+            <div class="ai-prompt">neon city at dusk…</div>
+            <div class="ai-canvas"></div>
+          </div>
+          <div class="card-body">
+            <div class="card-tags">
+              <span class="tag">Pollinations AI</span>
+              <span class="tag">p5.Image filters</span>
+            </div>
+            <h3>AI Image Lab &amp; Editor</h3>
+            <p>
+              Generate images from text prompts via a public image API, then
+              apply grayscale, posterize, threshold, and color tint filters —
+              export your result as JPG directly from the canvas.
+            </p>
+            <ul class="card-apis">
+              <li><code>image.pollinations.ai</code></li>
+            </ul>
+            <a class="card-cta card-cta--accent" href="Candle_sushi_2026_05_18_10_27_00/index.html">
+              Open sketch
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <section id="about" class="about">
+      <h2 class="section-title">About this collection</h2>
+      <div class="about-panel">
+        <p>
+          These sketches explore how <strong>p5.js</strong> can act as a
+          visualization layer on top of REST endpoints: preload JSON in
+          <code>setup()</code>, poll image URLs, and compose UI entirely with
+          drawing primitives — cards, gradients, typography, and status bars.
+        </p>
+        <p>
+          Each project runs locally in the browser. Open a card above to launch
+          the full interactive experience.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Built with p5.js · for340</p>
+  </footer>
+</body>
+</html>
